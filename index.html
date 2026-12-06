@@ -27,6 +27,8 @@ a{color:var(--gold2)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand b{font-family:"Bebas Neue";font-size:24px;letter-spacing:.04em;font-weight:400}
 .brand b span{color:var(--gold)}
+.brand b{white-space:nowrap}.nav a.tab{white-space:nowrap}
+@media(max-width:480px){.brand .full{display:none}.nav a.tab{padding:10px 8px;font-size:13px}}
 .nav a.tab{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px}
 .nav a.tab.on,.nav a.tab:hover{color:var(--ink);background:#1b1527}
 
@@ -61,7 +63,7 @@ a{color:var(--gold2)}
 </head>
 <body>
 <nav class="nav"><div class="wrap">
- <a class="brand" href="#" data-go="home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2c14e" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5 5 5 0 0 1-2.4 2.3V19h3v2H8v-2h3v-2.7A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3zm0 5H6v1a3 3 0 0 0 1.3 2.5A6 6 0 0 1 7 10zm10 0v2c0 .5 0 1-.3 1.5A3 3 0 0 0 18 9V8z"/></svg><b>MARIO MURKL <span>CGA 26</span></b></a>
+ <a class="brand" href="#" data-go="home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2c14e" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5 5 5 0 0 1-2.4 2.3V19h3v2H8v-2h3v-2.7A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3zm0 5H6v1a3 3 0 0 0 1.3 2.5A6 6 0 0 1 7 10zm10 0v2c0 .5 0 1-.3 1.5A3 3 0 0 0 18 9V8z"/></svg><b><span class="full" style="color:inherit">MARIO MURKL </span><span>CGA 26</span></b></a>
  <a class="tab" href="#szavazas" data-go="vote">Szavazás</a>
  <a class="tab" href="#eredmenyek" data-go="results">Eredmények</a>
 </div></nav>
@@ -94,8 +96,8 @@ a{color:var(--gold2)}
   <rect x="138" y="172" width="24" height="44" fill="url(#g1)"/>
   <path d="M112 216h76l10 30H102z" fill="url(#g1)"/>
   <rect x="84" y="246" width="132" height="62" rx="8" fill="url(#g2)" stroke="#f2c14e" stroke-opacity=".5"/>
-  <text x="150" y="276" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="22" fill="#f2c14e" letter-spacing="2">MARIO MURKL</text>
-  <text x="150" y="298" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="15" fill="#c084fc" letter-spacing="3">COMMUNITY AWARDS 2026</text>
+  <text x="150" y="276" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="22" fill="#f2c14e" textLength="112" lengthAdjust="spacingAndGlyphs">MARIO MURKL</text>
+  <text x="150" y="298" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="15" fill="#c084fc" textLength="112" lengthAdjust="spacingAndGlyphs">COMMUNITY AWARDS 2026</text>
   <ellipse cx="150" cy="318" rx="100" ry="8" fill="#000" opacity=".6"/>
  </svg>
 </div></section>
