@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Murkl Community Game Awards 2026</title>
+<meta name="description" content="Szavazz 2026 legjobb játékaira! A Mario Murkl közösség saját Game Awards szavazása – 30 kategória, regisztráció nélkül.">
+<meta property="og:title" content="Mario Murkl Community Game Awards 2026">
+<meta property="og:description" content="Szavazz 2026 legjobb játékaira – 30 kategória, regisztráció nélkül.">
+<meta name="theme-color" content="#07060b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060b;--bg2:#100d18;--card:#15111f;--line:#2a2238;--ink:#f3eefc;--mute:#a99fbd;--gold:#f2c14e;--gold2:#ffdf8a;--purple:#8b5cf6;--neon:#c084fc;--ok:#34d399;--warn:#fb923c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:var(--gold2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.d{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,6,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{font-family:"Bebas Neue";font-size:24px;letter-spacing:.04em;font-weight:400}
+.brand b span{color:var(--gold)}
+.nav a.tab{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px}
+.nav a.tab.on,.nav a.tab:hover{color:var(--ink);background:#1b1527}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(48px,8vw,110px) 0 clamp(48px,7vw,90px);background:
+ radial-gradient(60% 70% at 78% 40%,rgba(139,92,246,.35),transparent 60%),
+ radial-gradient(40% 50% at 20% 110%,rgba(242,193,78,.18),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.025) 79px 80px);mask:linear-gradient(#000,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.kick{display:inline-flex;gap:8px;align-items:center;color:var(--gold2);font-weight:700;font-size:13px;border:1px solid rgba(242,193,78,.35);background:rgba(242,193,78,.08);padding:6px 12px;border-radius:99px}
+.hero h1{margin:18px 0 0;font-size:clamp(64px,11vw,132px);background:linear-gradient(180deg,#fff7dc 10%,var(--gold) 55%,#b9852a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 30px rgba(242,193,78,.25))}
+.hero h2{margin:6px 0 0;font-size:clamp(28px,4.4vw,52px);color:var(--ink)}
+.hero h2 span{color:var(--neon);text-shadow:0 0 24px rgba(192,132,252,.6)}
+.hero p{max-width:560px;color:#d8cfea;font-size:clamp(16px,1.6vw,18px);margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:#191424;color:var(--ink);font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#221b31}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#c8902f);color:#1a1205;border:0;box-shadow:0 10px 40px -10px rgba(242,193,78,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.gold:hover{box-shadow:0 14px 50px -8px rgba(242,193,78,.9)}
+.btn.big{min-height:58px;font-size:18px;padding:0 30px;letter-spacing:.04em}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute)}
+.stats b{display:block;font-family:"Bebas Neue";font-size:38px;font-weight:400;color:var(--ink);line-height:1}
+.trophy{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 30px 60px rgba(139,92,246,.45))}
+.trophy .glow{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.trophy{max-width:240px;order:-1}}
+.disc{font-size:12.5px;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+ <a class="brand" href="#" data-go="home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2c14e" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5 5 5 0 0 1-2.4 2.3V19h3v2H8v-2h3v-2.7A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3zm0 5H6v1a3 3 0 0 0 1.3 2.5A6 6 0 0 1 7 10zm10 0v2c0 .5 0 1-.3 1.5A3 3 0 0 0 18 9V8z"/></svg><b>MARIO MURKL <span>CGA 26</span></b></a>
+ <a class="tab" href="#szavazas" data-go="vote">Szavazás</a>
+ <a class="tab" href="#eredmenyek" data-go="results">Eredmények</a>
+</div></nav>
+
+<main id="home-v">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="kick">★ Közösségi szavazás · 2026</span>
+  <h1 class="d">MARIO MURKL</h1>
+  <h2 class="d">COMMUNITY <span>GAME AWARDS</span> 2026</h2>
+  <p>„Itt az idő, hogy a közösség is eldöntse, kik voltak 2026 legjobbjai! Szavazz a kedvenc játékaidra, és mutassuk meg, mit gondol a Mario Murkl közösség!”</p>
+  <div class="cta">
+   <a class="btn gold big" href="#szavazas" data-go="vote" id="startBtn">SZAVAZÁS INDÍTÁSA</a>
+   <a class="btn big" href="#eredmenyek" data-go="results">Eredmények</a>
+  </div>
+  <div class="stats"><div><b>30</b>kategória</div><div><b>155</b>jelölés</div><div><b id="ballotCount">–</b>leadott szavazólap</div></div>
+  <p class="disc">Ez a Mario Murkl YouTube-csatorna saját, nem hivatalos közösségi szavazása. A kategóriák és jelöltek a The Game Awards 2026 hivatalos jelölési listáját követik; a hivatalos díjátadó 2026. december 10-én lesz.</p>
+ </div>
+ <svg class="trophy" viewBox="0 0 300 360" aria-hidden="true">
+  <defs>
+   <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8a5d18"/><stop offset=".35" stop-color="#ffe7a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#7a4f12"/></linearGradient>
+   <linearGradient id="g2" y1="0" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#0d0a14"/></linearGradient>
+   <radialGradient id="g3"><stop offset="0" stop-color="#c084fc" stop-opacity=".8"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle class="glow" cx="150" cy="130" r="130" fill="url(#g3)"/>
+  <path d="M150 18l20 40 44 6-32 31 8 44-40-21-40 21 8-44-32-31 44-6z" fill="url(#g1)" opacity=".18"/>
+  <path d="M96 60h108v54c0 34-24 60-54 60s-54-26-54-60z" fill="url(#g1)"/>
+  <path d="M96 74H70c0 34 16 54 40 58M204 74h26c0 34-16 54-40 58" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M112 66h22v46c0 22 10 38 16 44-20-4-38-22-38-44z" fill="#fff" opacity=".28"/>
+  <rect x="138" y="172" width="24" height="44" fill="url(#g1)"/>
+  <path d="M112 216h76l10 30H102z" fill="url(#g1)"/>
+  <rect x="84" y="246" width="132" height="62" rx="8" fill="url(#g2)" stroke="#f2c14e" stroke-opacity=".5"/>
+  <text x="150" y="276" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="22" fill="#f2c14e" letter-spacing="2">MARIO MURKL</text>
+  <text x="150" y="298" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="15" fill="#c084fc" letter-spacing="3">COMMUNITY AWARDS 2026</text>
+  <ellipse cx="150" cy="318" rx="100" ry="8" fill="#000" opacity=".6"/>
+ </svg>
+</div></section>
+
+<style>
+.how{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line);background:var(--bg2)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.how b{display:block;font-family:"Bebas Neue";font-size:28px;font-weight:400;color:var(--gold)}
+.how p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.how .wrap{grid-template-columns:1fr}}
+</style>
+<section class="how"><div class="wrap">
+ <div><b>1 · Válassz</b><p>Kategóriánként egy jelöltet jelölhetsz meg. Bármelyiket kihagyhatod.</p></div>
+ <div><b>2 · Ellenőrizd</b><p>Az összesítőn látod minden választásod, és bármit módosíthatsz a beküldés előtt.</p></div>
+ <div><b>3 · Küldd be</b><p>Regisztráció nélkül, egyetlen gombnyomással. Az eredmények élőben frissülnek.</p></div>
+</div></section>
+</main>
+
+<style>
+.view{display:none;padding:28px 0 80px;min-height:70vh}
+.view.on{display:block}
+.prog{position:sticky;top:60px;z-index:10;background:rgba(7,6,11,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--mute)}
+.prog .row b{color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:#1d1729;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--neon),var(--gold));border-radius:99px;transition:width .4s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#141020;color:var(--mute);font-size:12px;font-weight:700}
+.chip.done{background:rgba(242,193,78,.15);border-color:rgba(242,193,78,.6);color:var(--gold2)}
+.chip.cur{outline:2px solid var(--neon);color:var(--ink)}
+.cat-h{margin:26px 0 4px;display:flex;flex-direction:column;gap:6px}
+.cat-h small{color:var(--neon);font-weight:700;font-size:13px;letter-spacing:.08em}
+.cat-h h3{margin:0;font-size:clamp(40px,7vw,72px);background:linear-gradient(180deg,#fff,#e9dcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cat-h p{margin:0;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.opt{position:relative;text-align:left;display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1527,#110d1a);color:var(--ink);transition:transform .15s,border-color .2s,box-shadow .2s}
+.opt:hover{transform:translateY(-2px);border-color:#4a3b66;box-shadow:0 12px 30px -14px rgba(139,92,246,.6)}
+.opt .art{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:"Bebas Neue";font-size:24px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.opt .nm{font-weight:700;font-size:16.5px;line-height:1.25}
+.opt .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:3px}
+.opt .ck{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #3b3050;display:grid;place-items:center;transition:all .2s}
+.opt[aria-checked=true]{border-color:var(--gold);background:linear-gradient(160deg,#2a2112,#16101e);box-shadow:0 0 0 1px var(--gold),0 14px 40px -12px rgba(242,193,78,.55)}
+.opt[aria-checked=true] .ck{background:var(--gold);border-color:var(--gold)}
+.opt[aria-checked=true] .ck::after{content:"";width:8px;height:14px;border:solid #1a1205;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.navrow{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
+.navrow .sp{flex:1}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 8px}
+.linkbtn:hover{color:var(--ink)}
+.note{padding:14px 16px;border-radius:14px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.35);color:#ddd0f7;font-size:15px;margin-top:18px}
+.note.err{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.45);color:#fecdd3}
+.note.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.45);color:#c9f7e5}
+@keyframes inUp{from{opacity:0;transform:translateY(12px)}}
+.anim{animation:inUp .35s ease both}
+</style>
+<section class="view" id="vote-v">
+ <div class="prog"><div class="wrap">
+  <div class="row"><span><b id="pDone">0</b> / 30 kategória kitöltve</span><span id="pPos">1. kategória</span></div>
+  <div class="bar"><i id="pBar"></i></div>
+  <div class="chips" id="chips" role="tablist" aria-label="Kategóriák"></div>
+ </div></div>
+ <div class="wrap" id="stage"></div>
+</section>
+
+<style>
+.sum h3{font-size:clamp(40px,7vw,68px);margin:26px 0 6px}
+.sum-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:18px}
+.sum-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.sum-i .t{flex:1}
+.sum-i .t small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}
+.sum-i .t span{font-weight:700}
+.sum-i.miss{border-style:dashed;border-color:rgba(251,146,60,.55);background:rgba(251,146,60,.06)}
+.sum-i.miss .t span{color:var(--warn)}
+.sum-i button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#1d1729;color:var(--ink);font-size:13.5px;font-weight:600}
+.final{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.final p{color:var(--mute);max-width:560px;margin:0;font-size:14px}
+.done-c{max-width:640px;margin:40px auto 0;text-align:center;padding:40px 24px;border-radius:28px;background:radial-gradient(80% 60% at 50% 0%,rgba(242,193,78,.25),transparent 70%),var(--card);border:1px solid rgba(242,193,78,.4)}
+.done-c h3{font-size:clamp(46px,8vw,80px);margin:10px 0;color:var(--gold)}
+.done-c p{color:#e2d8f3}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+
+<style>
+.res h3{font-size:clamp(44px,7vw,72px);margin:26px 0 6px}
+.res .meta{color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px;margin-top:22px}
+.rc{padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.rc h4{margin:0;font-family:"Bebas Neue";font-weight:400;font-size:30px;line-height:1}
+.rc .sub{color:var(--mute);font-size:13px;margin:4px 0 14px}
+.rr{margin:10px 0}
+.rr .l{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.rr .l b{font-weight:600}
+.rr .l span{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.rr .tr{height:12px;border-radius:99px;background:#1d1729;margin-top:5px;overflow:hidden}
+.rr .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4c2f8f,var(--purple));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rr.lead .l b{color:var(--gold2)}
+.rr.lead .l b::before{content:"🏆 "}
+.rr.lead .tr i{background:linear-gradient(90deg,#b9852a,var(--gold),var(--gold2));box-shadow:0 0 18px rgba(242,193,78,.6)}
+.empty{padding:36px;text-align:center;border-radius:20px;border:1px dashed var(--line);color:var(--mute);margin-top:22px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px}
+</style>
+<section class="view res" id="results-v"><div class="wrap">
+ <h3 class="d">EREDMÉNYEK</h3>
+ <div class="meta"><span id="rMeta">Betöltés…</span><button class="btn" id="rRefresh" style="min-height:40px">↻ Frissítés</button></div>
+ <div id="rBody"></div>
+</div></section>
+
+<footer><div class="wrap">Mario Murkl Community Game Awards 2026 · nem hivatalos közösségi szavazás, nem áll kapcsolatban a The Game Awards szervezőivel. · A szavazáshoz egy véletlen böngészőazonosítót használunk; nevet, e-mailt nem gyűjtünk, az IP-címet csak egyirányú, sózott hash formában tároljuk a többszörös szavazás korlátozására.</div></footer>
+<div class="conf" id="conf"></div>
+
+<script>
+{
+const SB_URL="https://gboutxtgpvvxcuvzrdcw.supabase.co";
+const SB_KEY="sb_publishable_A_LfMjZ7cKmgzQHk4G4Atw_2w2zx65y";
+const CATS=[{"id":"goty","en":"Game of the Year","hu":"Az év játéka","n":["007 First Light","Control Resonant","Grand Theft Auto VI","Phantom Blade Zero","Resident Evil Requiem","The Legend of Zelda: Ocarina of Time"]},{"id":"direction","en":"Best Game Direction","hu":"Legjobb játékrendezés","n":["Control Resonant","Grand Theft Auto VI","Phantom Blade Zero","Pragmata","Resident Evil Requiem"]},{"id":"narrative","en":"Best Narrative","hu":"Legjobb történet","n":["007 First Light","Control Resonant","Grand Theft Auto VI","Resident Evil Requiem","The Blood of Dawnwalker"]},{"id":"art","en":"Best Art Direction","hu":"Legjobb művészeti rendezés","n":["Control Resonant","Grand Theft Auto VI","Mouse: P.I. for Hire","Phantom Blade Zero","The Legend of Zelda: Ocarina of Time"]},{"id":"music","en":"Best Score and Music","hu":"Legjobb zene és filmzene","n":["Ace Combat 8: Wings of Theve","Grand Theft Auto VI","Mixtape","Phantom Blade Zero","The Legend of Zelda: Ocarina of Time"]},{"id":"audio","en":"Best Audio Design","hu":"Legjobb hangdizájn","n":["Ace Combat 8: Wings of Theve","Control Resonant","Grand Theft Auto VI","Resident Evil Requiem","Star Wars: Galactic Racer"]},{"id":"performance","en":"Best Performance","hu":"Legjobb színészi alakítás","n":["Angela Sant'Albano – Resident Evil Requiem","Liam McIntyre – Marvel's Wolverine","Manni L. Perez – Grand Theft Auto VI","Patrick Gibson – 007 First Light","Rahul Kohli – Saros"]},{"id":"impact","en":"Games for Impact","hu":"Társadalmi hatású játék","n":["Big Walk","Cairn","Forever Ago","Life is Strange: Reunion","Lily's World XD","Mixtape"]},{"id":"accessibility","en":"Innovation in Accessibility","hu":"Innováció az akadálymentességben","n":["Assassin's Creed Black Flag Resynced","Forza Horizon 6","Gears of War: E-Day","Marvel's Wolverine","Rhythm Heaven Groove"]},{"id":"ongoing","en":"Best Ongoing Game","hu":"Legjobb folyamatosan frissülő játék","n":["ARC Raiders","Final Fantasy XIV","Fortnite","No Man's Sky","The Witcher 3: Wild Hunt"]},{"id":"community","en":"Best Community Support","hu":"Legjobb közösségtámogatás","n":["Crimson Desert","Helldivers 2","No Man's Sky","The Witcher 3: Wild Hunt","Warframe"]},{"id":"indie","en":"Best Independent Game","hu":"Legjobb független játék","n":["Big Walk","Cairn","Denshattack!","Mewgenics","Mina the Hollower"]},{"id":"debut","en":"Best Debut Indie Game","hu":"Legjobb debütáló indie játék","n":["Dressmaker","Esoteric Ebb","Orbitals","Replaced","Silver Pines"]},{"id":"mobile","en":"Best Mobile Game","hu":"Legjobb mobiljáték","n":["Arknights: Endfield","Monster Hunter Outlanders","Neverness to Everness","Pokémon Champions","Where Winds Meet"]},{"id":"vr","en":"Best VR / AR","hu":"Legjobb VR / AR játék","n":["Forefront","Into the Radius 2","Little Nightmares VR: Altered Echoes","Teenage Mutant Ninja Turtles: Empire City","Thief VR: Legacy of Shadow"]},{"id":"action","en":"Best Action Game","hu":"Legjobb akciójáték","n":["Ace Combat 8: Wings of Theve","Gears of War: E-Day","Onimusha: Way of the Sword","Phantom Blade Zero","Saros"]},{"id":"actionadv","en":"Best Action / Adventure","hu":"Legjobb akció-kalandjáték","n":["007 First Light","Control Resonant","Grand Theft Auto VI","Pragmata","Resident Evil Requiem","The Legend of Zelda: Ocarina of Time"]},{"id":"rpg","en":"Best Role Playing","hu":"Legjobb szerepjáték","n":["Final Fantasy Resonance","Fire Emblem: Fortune's Weave","Monster Hunter Stories 3: Twisted Reflection","The Blood of Dawnwalker","Trails in the Sky: 2nd Chapter"]},{"id":"fighting","en":"Best Fighting","hu":"Legjobb verekedős játék","n":["2XKO","Avatar Legends: The Fighting Game","Invincible VS","Marvel Tōkon: Fighting Souls","My Hero Academia: All's Justice"]},{"id":"family","en":"Best Family","hu":"Legjobb családi játék","n":["Big Walk","LEGO Batman: Legacy of the Dark Knight","Nintendo Switch Sports Resort","Pokémon Pokopia","Yoshi and the Mysterious Book"]},{"id":"sim","en":"Best Sim / Strategy","hu":"Legjobb szimulációs / stratégiai játék","n":["Mewgenics","Planet Zoo 2","Pokémon Pokopia","Slay the Spire 2","Star Wars: Zero Company"]},{"id":"sports","en":"Best Sports / Racing","hu":"Legjobb sport- / autóversenyjáték","n":["EA Sports FC 27","Forza Horizon 6","Nintendo Switch Sports Resort","Screamer","Star Wars: Galactic Racer"]},{"id":"multiplayer","en":"Best Multiplayer","hu":"Legjobb többjátékos játék","n":["Big Walk","Call of Duty: Modern Warfare 4","Gears of War: E-Day","Marathon","Meccha Chameleon","Orbitals"]},{"id":"adaptation","en":"Best Adaptation","hu":"Legjobb adaptáció","n":["Cyberpunk: Edgerunners – 2. évad","Fallout – 2. évad","Mortal Kombat II","Resident Evil","The Super Mario Galaxy Movie"]},{"id":"usercreation","en":"Best User Creation","hu":"Legjobb felhasználói alkotás","n":["A Dream of Silence: Revamped","Create Aeronautics","NoPixel V","Star Wars: Droid Tycoon","TTK Testing"]},{"id":"creator","en":"Content Creator of the Year","hu":"Az év tartalomgyártója","n":["CDawg","Cellbit","IShowSpeed","LilSimsie","OhnePixel"]},{"id":"esathlete","en":"Best Esports Athlete","hu":"Legjobb e-sportoló","n":["Chovy","Donk","Erde","Yatoro","ZywOo"]},{"id":"esgame","en":"Best Esports Game","hu":"Legjobb e-sport játék","n":["Counter-Strike 2","Dota 2","League of Legends","Mobile Legends: Bang Bang","Valorant"]},{"id":"esteam","en":"Best Esports Team","hu":"Legjobb e-sport csapat","n":["Gen.G (League of Legends)","LOUD (Valorant)","Team Falcons (Counter-Strike 2)","Team Falcons (Rocket League)","Team Spirit (Dota 2)","Team Vitality (Counter-Strike 2)"]},{"id":"anticipated","en":"Most Anticipated Game","hu":"A legjobban várt játék","n":["Fable","Final Fantasy VII Revelation","God of War: Laufey","Resident Evil Veronica","The Witcher 4"]}];
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const COLORS=[["#7c3aed","#c026d3"],["#b45309","#f59e0b"],["#0e7490","#22d3ee"],["#be123c","#fb7185"],["#4338ca","#818cf8"],["#047857","#34d399"]];
+const initials=n=>n.replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w&&!/^(the|of|a|and)$/i.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+function splitName(n){const i=n.indexOf(" – ");return i>0?[n.slice(0,i),n.slice(i+3)]:[n,""]}
+
+let voter=LS.get("mmcga_voter");
+if(!voter){voter=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""))+"-"+Date.now().toString(36);LS.set("mmcga_voter",voter)}
+let picks={};try{picks=JSON.parse(LS.get("mmcga_picks")||"{}")||{}}catch(e){picks={}}
+let voted=LS.get("mmcga_voted")==="1";
+let cur=0, mode="cat"; // cat | sum | done
+const save=()=>LS.set("mmcga_picks",JSON.stringify(picks));
+
+async function rpc(fn,body){
+ const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r.json();
+}
+
+/* routing */
+function show(v){
+ $("home-v").style.display=v==="home"?"block":"none";
+ $("vote-v").classList.toggle("on",v==="vote");$("results-v").classList.toggle("on",v==="results");
+ document.querySelectorAll(".nav a.tab").forEach(a=>a.classList.toggle("on",a.dataset.go===v));
+ if(v==="vote")renderVote();
+ if(v==="results")loadResults();
+ window.scrollTo(0,0);
+}
+function route(){const h=location.hash.slice(1);show(h==="szavazas"?"vote":h==="eredmenyek"?"results":"home")}
+window.addEventListener("hashchange",route);
+
+/* voting */
+function renderChips(){
+ const done=Object.keys(picks).length;
+ $("pDone").textContent=done;$("pBar").style.width=(done/30*100)+"%";
+ $("pPos").textContent=mode==="cat"?(cur+1)+". kategória":mode==="sum"?"Összesítő":"Beküldve";
+ $("chips").innerHTML=CATS.map((c,i)=>`<button class="chip${picks[c.id]?" done":""}${mode==="cat"&&i===cur?" cur":""}" data-i="${i}" title="${esc(c.en)}" aria-label="${i+1}. ${esc(c.en)}">${i+1}</button>`).join("")+`<button class="chip${mode==="sum"?" cur":""}" data-i="sum" style="width:auto;padding:0 10px" title="Összesítő">✓ Összesítő</button>`;
+ const c=$("chips").querySelector(".cur");if(c)c.scrollIntoView({block:"nearest",inline:"center"});
+}
+function renderVote(){
+ if(voted)mode="done";
+ renderChips();
+ const st=$("stage");
+ if(mode==="done"){st.innerHTML=doneHTML();return}
+ if(mode==="sum"){st.innerHTML=sumHTML();return}
+ const c=CATS[cur],sel=picks[c.id];
+ st.innerHTML=`<div class="anim"><div class="cat-h"><small>${cur+1}. KATEGÓRIA / 30</small><h3 class="d">${esc(c.en)}</h3><p>${esc(c.hu)} · válassz egy jelöltet</p></div>
+ <div class="opts" role="radiogroup" aria-label="${esc(c.en)}">${c.n.map((n,i)=>{const [a,b]=splitName(n),col=COLORS[(i+cur)%COLORS.length];return `<button class="opt" role="radio" aria-checked="${sel===i+1}" data-n="${i+1}"><span class="art" style="background:linear-gradient(135deg,${col[0]},${col[1]})">${esc(initials(a))}</span><span class="nm">${esc(a)}${b?`<small>${esc(b)}</small>`:""}</span><span class="ck"></span></button>`}).join("")}</div>
+ <div class="navrow"><button class="btn" id="prev" ${cur===0?"disabled":""}>← Vissza</button><span class="sp"></span>${sel?`<button class="linkbtn" id="clear">Választás törlése</button>`:`<button class="linkbtn" id="skip">Kihagyom</button>`}<button class="btn gold" id="next">${cur===29?"Összesítő →":"Tovább →"}</button></div></div>`;
+}
+function sumHTML(){
+ const miss=CATS.filter(c=>!picks[c.id]).length,done=30-miss;
+ return `<div class="sum anim"><h3 class="d">ÖSSZESÍTŐ</h3><p style="color:var(--mute);margin:0">${done} kategóriában választottál${miss?`, <b style="color:var(--warn)">${miss} kategóriát kihagytál</b> (narancssárgával jelölve)`:" – mind a 30 kategóriát kitöltötted!"}. Bármelyiket módosíthatod.</p>
+ <div class="sum-l">${CATS.map((c,i)=>{const p=picks[c.id];return `<div class="sum-i${p?"":" miss"}"><div class="t"><small>${i+1}. ${esc(c.en)}</small><span>${p?esc(splitName(c.n[p-1])[0]):"Kihagyva"}</span></div><button data-edit="${i}">${p?"Módosítás":"Szavazok"}</button></div>`}).join("")}</div>
+ <div class="final">${done?"":`<div class="note err">Legalább egy kategóriában válassz, mielőtt beküldöd.</div>`}<button class="btn gold big" id="submit" ${done?"":"disabled"}>VÉGLEGES SZAVAZAT LEADÁSA</button><p>Beküldés után a szavazatod már nem módosítható. Böngészőnként egy szavazólap adható le.</p><div id="subMsg"></div><button class="linkbtn" id="back30">← Vissza a kategóriákhoz</button></div></div>`;
+}
+function doneHTML(){
+ return `<div class="done-c anim"><div style="font-size:54px">🏆</div><h3 class="d">KÖSZÖNJÜK A SZAVAZATOD!</h3><p>A szavazólapod bekerült a Mario Murkl Community Game Awards 2026 adatbázisába. Nézd meg, hogy áll a verseny!</p><div class="cta" style="justify-content:center;margin-top:20px"><a class="btn gold big" href="#eredmenyek">EREDMÉNYEK MEGTEKINTÉSE</a></div></div>`;
+}
+function go(i){mode="cat";cur=Math.max(0,Math.min(29,i));renderVote();$("vote-v").scrollIntoView()}
+function toSum(){mode="sum";renderVote();window.scrollTo(0,0)}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||voted)return;b.dataset.i==="sum"?toSum():go(+b.dataset.i)});
+$("stage").addEventListener("click",async e=>{
+ const o=e.target.closest(".opt");
+ if(o){const c=CATS[cur],n=+o.dataset.n;picks[c.id]=n;save();renderVote();setTimeout(()=>{if(mode==="cat"&&CATS[cur]===c&&picks[c.id]===n){cur<29?go(cur+1):toSum()}},380);return}
+ const id=e.target.id;
+ if(id==="prev")go(cur-1);
+ else if(id==="next"||id==="skip")cur<29?go(cur+1):toSum();
+ else if(id==="clear"){delete picks[CATS[cur].id];save();renderVote()}
+ else if(id==="back30")go(0);
+ else if(e.target.dataset.edit!==undefined)go(+e.target.dataset.edit);
+ else if(id==="submit")submit(e.target);
+});
+document.addEventListener("keydown",e=>{if(!$("vote-v").classList.contains("on")||mode!=="cat"||e.target.closest("input"))return;if(e.key==="ArrowRight")cur<29?go(cur+1):toSum();if(e.key==="ArrowLeft"&&cur>0)go(cur-1)});
+
+const ERR={already_voted:"Erről a böngészőről már leadtak egy szavazólapot.",ip_limit:"Erről a hálózatról ma már túl sok szavazólap érkezett. Próbáld újra később.",closed:"A szavazás lezárult.",invalid_nominee:"Érvénytelen választás érkezett – frissítsd az oldalt és próbáld újra.",empty:"Legalább egy kategóriában válassz.",bad_voter:"Hibás böngészőazonosító – frissítsd az oldalt."};
+async function submit(btn){
+ btn.disabled=true;btn.textContent="BEKÜLDÉS…";
+ const body={};CATS.forEach(c=>{if(picks[c.id])body[c.id]=picks[c.id]});
+ try{
+  const r=await rpc("submit_ballot",{p_voter_id:voter,p_votes:body});
+  if(r&&r.ok){voted=true;LS.set("mmcga_voted","1");mode="done";renderVote();confetti();window.scrollTo(0,0);return}
+  if(r&&r.error==="already_voted"){voted=true;LS.set("mmcga_voted","1")}
+  $("subMsg").innerHTML=`<div class="note err">${esc(ERR[r&&r.error]||"Ismeretlen hiba történt.")}</div>`;
+ }catch(err){$("subMsg").innerHTML=`<div class="note err">Nem sikerült elérni a szervert. Ellenőrizd az internetkapcsolatot, majd próbáld újra. A választásaid megmaradtak.</div>`}
+ btn.disabled=false;btn.textContent="VÉGLEGES SZAVAZAT LEADÁSA";
+}
+function confetti(){const c=$("conf"),cols=["#f2c14e","#ffdf8a","#8b5cf6","#c084fc","#fff"];let h="";for(let i=0;i<90;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s"></i>`;c.innerHTML=h;setTimeout(()=>c.innerHTML="",5500)}
+
+/* results */
+let rTimer=null;
+async function loadResults(){
+ const body=$("rBody");
+ if(!body.innerHTML)body.innerHTML=`<div class="empty">Eredmények betöltése…</div>`;
+ clearTimeout(rTimer);
+ try{
+  const r=await rpc("get_results");
+  const tot=r.ballots|0;$("ballotCount").textContent=tot;
+  $("rMeta").textContent=`${tot} leadott szavazólap · frissítve: ${new Date().toLocaleTimeString("hu-HU")}`;
+  if(!tot){body.innerHTML=`<div class="empty"><div style="font-size:40px">🗳️</div><p style="font-size:17px;color:var(--ink);font-weight:700;margin:8px 0">Még nem érkezett szavazat.</p><p style="margin:0 0 16px">Légy te az első, aki szavaz!</p><a class="btn gold" href="#szavazas">SZAVAZÁS INDÍTÁSA</a></div>`;return}
+  body.innerHTML=`<div class="rcards">${CATS.map((c,ci)=>{const cnt=r.results[c.id]||{},sum=Object.values(cnt).reduce((a,b)=>a+b,0),mx=Math.max(0,...Object.values(cnt));
+   const rows=c.n.map((n,i)=>({n:splitName(n)[0],v:cnt[i+1]||0})).sort((a,b)=>b.v-a.v);
+   return `<div class="rc"><h4>${ci+1}. ${esc(c.en)}</h4><div class="sub">${esc(c.hu)} · ${sum} szavazat</div>${sum?rows.map(x=>{const p=sum?x.v/sum*100:0;return `<div class="rr${x.v===mx&&mx>0?" lead":""}"><div class="l"><b>${esc(x.n)}</b><span>${x.v} · ${p.toFixed(1).replace(".",",")}%</span></div><div class="tr"><i data-w="${p}"></i></div></div>`}).join(""):`<p style="color:var(--mute);margin:0">Ebben a kategóriában még nincs szavazat.</p>`}</div>`}).join("")}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>body.querySelectorAll(".tr i").forEach(i=>i.style.width=i.dataset.w+"%")));
+ }catch(e){$("rMeta").textContent="Az eredmények most nem érhetők el.";body.innerHTML=`<div class="empty">Nem sikerült betölteni az eredményeket. Próbáld újra a Frissítés gombbal.</div>`}
+ if($("results-v").classList.contains("on"))rTimer=setTimeout(loadResults,30000);
+}
+$("rRefresh").addEventListener("click",loadResults);
+
+/* boot */
+route();
+rpc("get_results").then(r=>{$("ballotCount").textContent=r.ballots|0}).catch(()=>{});
+if(!voted)rpc("has_voted",{p_voter_id:voter}).then(v=>{if(v===true){voted=true;LS.set("mmcga_voted","1");if($("vote-v").classList.contains("on"))renderVote()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
