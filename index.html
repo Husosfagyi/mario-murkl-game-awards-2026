@@ -292,7 +292,7 @@ $("stage").addEventListener("click",async e=>{
 });
 document.addEventListener("keydown",e=>{if(!$("vote-v").classList.contains("on")||mode!=="cat"||e.target.closest("input"))return;if(e.key==="ArrowRight")cur<29?go(cur+1):toSum();if(e.key==="ArrowLeft"&&cur>0)go(cur-1)});
 
-const ERR={already_voted:"Erről a böngészőről már leadtak egy szavazólapot.",ip_limit:"Erről a hálózatról ma már túl sok szavazólap érkezett. Próbáld újra később.",closed:"A szavazás lezárult.",invalid_nominee:"Érvénytelen választás érkezett – frissítsd az oldalt és próbáld újra.",empty:"Legalább egy kategóriában válassz.",bad_voter:"Hibás böngészőazonosító – frissítsd az oldalt."};
+const ERR={already_voted:"Erről a böngészőről már leadtak egy szavazólapot.",ip_limit:"Erről a hálózatról az elmúlt órában túl sok szavazólap érkezett. Próbáld újra egy kicsit később.",closed:"A szavazás lezárult.",invalid_nominee:"Érvénytelen választás érkezett – frissítsd az oldalt és próbáld újra.",empty:"Legalább egy kategóriában válassz.",bad_voter:"Hibás böngészőazonosító – frissítsd az oldalt."};
 async function submit(btn){
  btn.disabled=true;btn.textContent="BEKÜLDÉS…";
  const body={};CATS.forEach(c=>{if(picks[c.id])body[c.id]=picks[c.id]});
