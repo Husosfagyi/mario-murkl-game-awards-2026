@@ -65,7 +65,6 @@ a{color:var(--gold2)}
 <nav class="nav"><div class="wrap">
  <a class="brand" href="#" data-go="home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2c14e" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5 5 5 0 0 1-2.4 2.3V19h3v2H8v-2h3v-2.7A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3zm0 5H6v1a3 3 0 0 0 1.3 2.5A6 6 0 0 1 7 10zm10 0v2c0 .5 0 1-.3 1.5A3 3 0 0 0 18 9V8z"/></svg><b><span class="full" style="color:inherit">MARIO MURKL </span><span>CGA 26</span></b></a>
  <a class="tab" href="#szavazas" data-go="vote">Szavazás</a>
- <a class="tab" href="#eredmenyek" data-go="results">Eredmények</a>
 </div></nav>
 
 <main id="home-v">
@@ -77,9 +76,8 @@ a{color:var(--gold2)}
   <p>„Itt az idő, hogy a közösség is eldöntse, kik voltak 2026 legjobbjai! Szavazz a kedvenc játékaidra, és mutassuk meg, mit gondol a Mario Murkl közösség!”</p>
   <div class="cta">
    <a class="btn gold big" href="#szavazas" data-go="vote" id="startBtn">SZAVAZÁS INDÍTÁSA</a>
-   <a class="btn big" href="#eredmenyek" data-go="results">Eredmények</a>
   </div>
-  <div class="stats"><div><b>30</b>kategória</div><div><b>157</b>jelölés</div><div><b id="ballotCount">–</b>leadott szavazólap</div></div>
+  <div class="stats"><div><b>30</b>kategória</div><div><b>157</b>jelölés</div><div><b>🔒</b>titkos eredmények</div></div>
   <p class="disc">Ez a Mario Murkl YouTube-csatorna saját, nem hivatalos közösségi szavazása. A kategóriák és jelöltek a The Game Awards 2026 hivatalos jelölési listáját követik; a hivatalos díjátadó 2026. december 10-én lesz. A „Közösségi extra jelölt” címkével jelölt játékok (Crimson Desert, The Thing That Happened) nem hivatalos TGA-jelölések, hanem a közösségi szavazás saját kiegészítései.</p>
  </div>
  <svg class="trophy" viewBox="0 0 300 360" aria-hidden="true">
@@ -113,7 +111,7 @@ a{color:var(--gold2)}
 <section class="how"><div class="wrap">
  <div><b>1 · Válassz</b><p>Kategóriánként egy jelöltet jelölhetsz meg. Bármelyiket kihagyhatod.</p></div>
  <div><b>2 · Ellenőrizd</b><p>Az összesítőn látod minden választásod, és bármit módosíthatsz a beküldés előtt.</p></div>
- <div><b>3 · Küldd be</b><p>Regisztráció nélkül, egyetlen gombnyomással. Az eredmények élőben frissülnek.</p></div>
+ <div><b>3 · Küldd be</b><p>Regisztráció nélkül, egyetlen gombnyomással. Az eredmények a szavazás lezárásáig titkosak.</p></div>
 </div></section>
 </main>
 
@@ -206,8 +204,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);fo
 </style>
 <section class="view res" id="results-v"><div class="wrap">
  <h3 class="d">EREDMÉNYEK</h3>
- <div class="meta"><span id="rMeta">Betöltés…</span><button class="btn" id="rRefresh" style="min-height:40px">↻ Frissítés</button></div>
- <div id="rBody"></div>
+ <div class="empty"><div style="font-size:40px">🔒</div><p style="font-size:17px;color:var(--ink);font-weight:700;margin:8px 0">Az eredmények a szavazás lezárásáig titkosak.</p><p style="margin:0 0 16px">A végeredményt a szavazás lezárása után hirdetjük ki a Mario Murkl csatornán.</p><a class="btn gold" href="#szavazas">SZAVAZÁS INDÍTÁSA</a></div>
 </div></section>
 
 <footer><div class="wrap">Mario Murkl Community Game Awards 2026 · nem hivatalos közösségi szavazás, nem áll kapcsolatban a The Game Awards szervezőivel. · A szavazáshoz egy véletlen böngészőazonosítót használunk; nevet, e-mailt nem gyűjtünk, az IP-címet csak egyirányú, sózott hash formában tároljuk a többszörös szavazás korlátozására.</div></footer>
@@ -246,7 +243,6 @@ function show(v){
  $("vote-v").classList.toggle("on",v==="vote");$("results-v").classList.toggle("on",v==="results");
  document.querySelectorAll(".nav a.tab").forEach(a=>a.classList.toggle("on",a.dataset.go===v));
  if(v==="vote")renderVote();
- if(v==="results")loadResults();
  window.scrollTo(0,0);
 }
 function route(){const h=location.hash.slice(1);show(h==="szavazas"?"vote":h==="eredmenyek"?"results":"home")}
@@ -278,7 +274,7 @@ function sumHTML(){
  <div class="final">${done?"":`<div class="note err">Legalább egy kategóriában válassz, mielőtt beküldöd.</div>`}<button class="btn gold big" id="submit" ${done?"":"disabled"}>VÉGLEGES SZAVAZAT LEADÁSA</button><p>Beküldés után a szavazatod már nem módosítható. Böngészőnként egy szavazólap adható le.</p><div id="subMsg"></div><button class="linkbtn" id="back30">← Vissza a kategóriákhoz</button></div></div>`;
 }
 function doneHTML(){
- return `<div class="done-c anim"><div style="font-size:54px">🏆</div><h3 class="d">KÖSZÖNJÜK A SZAVAZATOD!</h3><p>A szavazólapod bekerült a Mario Murkl Community Game Awards 2026 adatbázisába. Nézd meg, hogy áll a verseny!</p><div class="cta" style="justify-content:center;margin-top:20px"><a class="btn gold big" href="#eredmenyek">EREDMÉNYEK MEGTEKINTÉSE</a></div></div>`;
+ return `<div class="done-c anim"><div style="font-size:54px">🏆</div><h3 class="d">KÖSZÖNJÜK A SZAVAZATOD!</h3><p>A szavazólapod bekerült a Mario Murkl Community Game Awards 2026 adatbázisába.</p><p style="color:var(--mute);font-size:15px">Az eredmények a szavazás lezárásáig titkosak – a végeredményt a Mario Murkl csatornán hirdetjük ki. Kövesd a csatornát, hogy ne maradj le róla!</p></div>`;
 }
 function go(i){mode="cat";cur=Math.max(0,Math.min(29,i));renderVote();$("vote-v").scrollIntoView()}
 function toSum(){mode="sum";renderVote();window.scrollTo(0,0)}
@@ -310,29 +306,9 @@ async function submit(btn){
 }
 function confetti(){const c=$("conf"),cols=["#f2c14e","#ffdf8a","#8b5cf6","#c084fc","#fff"];let h="";for(let i=0;i<90;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s"></i>`;c.innerHTML=h;setTimeout(()=>c.innerHTML="",5500)}
 
-/* results */
-let rTimer=null;
-async function loadResults(){
- const body=$("rBody");
- if(!body.innerHTML)body.innerHTML=`<div class="empty">Eredmények betöltése…</div>`;
- clearTimeout(rTimer);
- try{
-  const r=await rpc("get_results");
-  const tot=r.ballots|0;$("ballotCount").textContent=tot;
-  $("rMeta").textContent=`${tot} leadott szavazólap · frissítve: ${new Date().toLocaleTimeString("hu-HU")}`;
-  if(!tot){body.innerHTML=`<div class="empty"><div style="font-size:40px">🗳️</div><p style="font-size:17px;color:var(--ink);font-weight:700;margin:8px 0">Még nem érkezett szavazat.</p><p style="margin:0 0 16px">Légy te az első, aki szavaz!</p><a class="btn gold" href="#szavazas">SZAVAZÁS INDÍTÁSA</a></div>`;return}
-  body.innerHTML=`<div class="rcards">${CATS.map((c,ci)=>{const cnt=r.results[c.id]||{},sum=Object.values(cnt).reduce((a,b)=>a+b,0),mx=Math.max(0,...Object.values(cnt));
-   const rows=c.n.map((n,i)=>({n:splitName(n)[0],v:cnt[i+1]||0,x:isX(c,i+1)})).sort((a,b)=>b.v-a.v);
-   return `<div class="rc"><h4>${ci+1}. ${esc(c.en)}</h4><div class="sub">${esc(c.hu)} · ${sum} szavazat</div>${sum?rows.map(x=>{const p=sum?x.v/sum*100:0;return `<div class="rr${x.v===mx&&mx>0?" lead":""}"><div class="l"><b>${esc(x.n)}${x.x?` ${XB}`:""}</b><span>${x.v} · ${p.toFixed(1).replace(".",",")}%</span></div><div class="tr"><i data-w="${p}"></i></div></div>`}).join(""):`<p style="color:var(--mute);margin:0">Ebben a kategóriában még nincs szavazat.</p>`}</div>`}).join("")}</div>`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>body.querySelectorAll(".tr i").forEach(i=>i.style.width=i.dataset.w+"%")));
- }catch(e){$("rMeta").textContent="Az eredmények most nem érhetők el.";body.innerHTML=`<div class="empty">Nem sikerült betölteni az eredményeket. Próbáld újra a Frissítés gombbal.</div>`}
- if($("results-v").classList.contains("on"))rTimer=setTimeout(loadResults,30000);
-}
-$("rRefresh").addEventListener("click",loadResults);
 
 /* boot */
 route();
-rpc("get_results").then(r=>{$("ballotCount").textContent=r.ballots|0}).catch(()=>{});
 if(!voted)rpc("has_voted",{p_voter_id:voter}).then(v=>{if(v===true){voted=true;LS.set("mmcga_voted","1");if($("vote-v").classList.contains("on"))renderVote()}}).catch(()=>{});
 }
 </script>
