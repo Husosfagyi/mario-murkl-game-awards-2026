@@ -92,8 +92,10 @@ button{font:inherit;cursor:pointer}
 .winner h3{margin:4px 0 0;font-size:clamp(40px,5.6vw,76px);background:linear-gradient(180deg,#fff,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(242,193,78,.4))}
 .winner .meta{color:var(--mute);font-size:14px;margin-top:6px}
 .winner .xb{display:inline-block;font-size:12px;font-weight:700;color:var(--neon);border:1px solid rgba(192,132,252,.45);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle}
-.pop{animation:pop .9s cubic-bezier(.2,1.4,.3,1) both}
-@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85)}}
+.pop{animation:fadein 1.8s ease-out both}
+h3.pop{animation-delay:.35s}
+.pop+.pop+.meta,.meta{animation:fadein 1.2s ease-out 1.6s both}
+@keyframes fadein{from{opacity:0;transform:translateY(14px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .conf i{position:absolute;top:-20px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
@@ -169,7 +171,7 @@ function renderMenu(){
  $("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
  $("grid").innerHTML=data.categories.map((c,i)=>`<button class="tile${revealed.has(c.id)?" done":""}" data-i="${i}"><span class="n">${c.sort}</span><span class="q">${revealed.has(c.id)?"FELFEDVE ✓":"?"}</span><span class="t">${esc(c.name)}<br><small style="color:var(--mute);font-weight:500">${esc(HU[c.id]||"")}</small></span></button>`).join("");
 }
-function stopVideo(){ytWanted=null;clearInterval(tick);clearTimeout(idleT);$("screen").classList.remove("idle");$("screen").onmousemove=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}$("player").innerHTML="";yt=null}
+function stopVideo(){ytWanted=null;clearTimeout(nameT);clearInterval(tick);clearTimeout(idleT);$("screen").classList.remove("idle");$("screen").onmousemove=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}$("player").innerHTML="";yt=null}
 function openCat(i){
  stopVideo();cur=(i+data.categories.length)%data.categories.length;const c=data.categories[cur];
  view("stage");
@@ -234,7 +236,7 @@ function sfxReveal(){log("reveal");const a=ac();if(!a)return;const t=a.currentTi
  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{tone(a,h+i*0.05,f,1.8,"sawtooth",0.07);tone(a,h+i*0.05,f,2.2,"triangle",0.12)});
  [1568,2093,2637].forEach((f,i)=>tone(a,h+0.25+i*0.09,f,0.9,"sine",0.06));
 }
-let counting=false;
+let counting=false,nameT=null;const WINNER_DELAY=6500;
 function startReveal(){
  if(counting||$("mystery").classList.contains("out"))return;
  counting=true;const m=$("mystery"),q=m.querySelector(".qm"),at=cur;m.classList.add("counting");
@@ -249,7 +251,7 @@ function reveal(){
  const w=c.winners.find(x=>okId(x.youtube));
  if(w){if(ytReady&&window.YT&&YT.Player)makePlayer(w);else{ytWanted=w;loadYT();setTimeout(()=>{if(ytWanted===w&&!(window.YT&&YT.Player))fallback(w.youtube)},6000)}}
  else $("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🏆</div><p>Ehhez a győzteshez nincs beállítva videó.</p></div></div>`;
- setTimeout(()=>{$("winner").innerHTML=winnerHTML(c);$("showPct").hidden=!c.winners.length;$("showPct").textContent=showPct?"Szavazatarány elrejtése":"Szavazatarány mutatása";confetti();const W=$("winner"),r=W.getBoundingClientRect();if(r.bottom>innerHeight)W.scrollIntoView({block:"end",behavior:"smooth"})},900);
+ const at=cur;nameT=setTimeout(()=>{if(cur!==at||$("stage").hidden)return;$("winner").innerHTML=winnerHTML(c);$("showPct").hidden=!c.winners.length;$("showPct").textContent=showPct?"Szavazatarány elrejtése":"Szavazatarány mutatása";confetti();const W=$("winner"),r=W.getBoundingClientRect();if(r.bottom>innerHeight)W.scrollIntoView({block:"end",behavior:"smooth"})},WINNER_DELAY);
  revealed.add(c.id);saveRev();$("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
 }
 function confetti(){const el=$("conf"),cols=["#f2c14e","#ffe08f","#8b5cf6","#c084fc","#fff"];let h="";for(let i=0;i<110;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2.2+Math.random()*2.6}s;animation-delay:${Math.random()*.5}s"></i>`;el.innerHTML=h;setTimeout(()=>el.innerHTML="",5800)}
