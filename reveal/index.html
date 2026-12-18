@@ -70,7 +70,21 @@ button{font:inherit;cursor:pointer}
 .mystery.counting .qm{animation:tick .95s cubic-bezier(.2,.9,.3,1) both}
 .mystery.counting .hint{visibility:hidden}
 @keyframes tick{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(.96)}100%{opacity:0;transform:scale(.7)}}
-.screen .player,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .player{position:absolute;inset:0;overflow:hidden;background:#000}
+.screen .player iframe{position:absolute;left:0;width:100%;top:-70px;height:calc(100% + 140px);border:0;pointer-events:none}
+.shield{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent}
+.cover{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 45%,rgba(43,29,74,.92),rgba(6,5,10,.97) 70%);opacity:0;pointer-events:none;transition:opacity .25s}
+.cover.on{opacity:1;pointer-events:auto;cursor:pointer}
+.cover b{width:clamp(70px,9vw,110px);height:clamp(70px,9vw,110px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1205;font-size:clamp(30px,4vw,48px);box-shadow:0 0 50px rgba(242,193,78,.5)}
+.ctl{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .35s}
+.ctl.hide{opacity:0;pointer-events:none}
+.ctl button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;display:grid;place-items:center}
+.ctl button:hover{background:rgba(242,193,78,.35)}
+.ctl .tm{flex:none;color:#e8e0f7;font-size:13px;font-variant-numeric:tabular-nums;min-width:88px;text-align:center}
+.ctl input[type=range]{accent-color:var(--gold);height:20px;cursor:pointer}
+.ctl .seek{flex:1}
+.ctl .vol{flex:none;width:clamp(60px,10vw,110px)}
+.screen.idle{cursor:none}
 .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#0b0814;color:var(--mute)}
 .fallback a{color:var(--gold2);font-weight:700}
 .winner{text-align:center;margin:14px 0 0;min-height:100px}
@@ -142,8 +156,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const okId=v=>typeof v==="string"&&/^[A-Za-z0-9_-]{6,20}$/.test(v);
 const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
 let data=null,cur=0,revealed=new Set(),yt=null,ytReady=false,ytWanted=null,showPct=false;
-try{JSON.parse(SS.get("mmcga_rev")||"[]").forEach(x=>revealed.add(x))}catch(e){}
-const saveRev=()=>SS.set("mmcga_rev",JSON.stringify([...revealed]));
+try{JSON.parse(SS.get("mmcga_rev_v2")||"[]").forEach(x=>revealed.add(x))}catch(e){}
+const saveRev=()=>SS.set("mmcga_rev_v2",JSON.stringify([...revealed]));
 
 async function fetchReveal(p){
  const r=await fetch(SB_URL+"/rest/v1/rpc/admin_reveal",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_password:p}),cache:"no-store"});
@@ -155,7 +169,7 @@ function renderMenu(){
  $("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
  $("grid").innerHTML=data.categories.map((c,i)=>`<button class="tile${revealed.has(c.id)?" done":""}" data-i="${i}"><span class="n">${c.sort}</span><span class="q">${revealed.has(c.id)?"FELFEDVE ✓":"?"}</span><span class="t">${esc(c.name)}<br><small style="color:var(--mute);font-weight:500">${esc(HU[c.id]||"")}</small></span></button>`).join("");
 }
-function stopVideo(){ytWanted=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}$("player").innerHTML="";yt=null}
+function stopVideo(){ytWanted=null;clearInterval(tick);clearTimeout(idleT);$("screen").classList.remove("idle");$("screen").onmousemove=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}$("player").innerHTML="";yt=null}
 function openCat(i){
  stopVideo();cur=(i+data.categories.length)%data.categories.length;const c=data.categories[cur];
  view("stage");
@@ -175,11 +189,35 @@ function winnerHTML(c){
 }
 function loadYT(){if(window.YT&&YT.Player){ytReady=true;return}if(document.getElementById("ytapi"))return;const s=document.createElement("script");s.id="ytapi";s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s)}
 window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytWanted)makePlayer(ytWanted)};
-function fallback(id,label){$("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🎬</div><p>A trailer nem játszható le beágyazva.</p><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(label||"Megnyitás a YouTube-on")} ↗</a></p></div></div>`}
+function fallback(id){$("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🎬</div><p>A videó nem játszható le beágyazva.</p><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Megnyitás a YouTube-on ↗</a></p></div></div>`}
+let tick=null,idleT=null;
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function makePlayer(w){
- ytWanted=null;$("player").innerHTML='<div id="ytp"></div>';
- yt=new YT.Player("ytp",{videoId:w.youtube,playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},
-  events:{onReady:e=>{try{e.target.unMute();e.target.setVolume(100);e.target.playVideo()}catch(x){}},onError:()=>fallback(w.youtube,w.label)}});
+ ytWanted=null;clearInterval(tick);
+ $("player").innerHTML=`<div id="ytp"></div><div class="shield" id="shield"></div><div class="cover" id="cover"><b id="coverIco">▶</b></div>
+ <div class="ctl" id="ctl"><button id="cPlay" aria-label="Lejátszás / szünet">❚❚</button><span class="tm" id="cTime">0:00 / 0:00</span><input class="seek" id="cSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tekerés"><button id="cMute" aria-label="Némítás">🔊</button><input class="vol" id="cVol" type="range" min="0" max="100" value="100" aria-label="Hangerő"></div>`;
+ let seeking=false;
+ const st=()=>{try{return yt.getPlayerState()}catch(e){return -1}};
+ const toggle=()=>{if(!yt||!yt.getPlayerState)return;st()===1?yt.pauseVideo():yt.playVideo()};
+ const ui=()=>{if(!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0,s=st();
+  if(!seeking){$("cSeek").max=d||100;$("cSeek").value=c}
+  $("cTime").textContent=fmt(c)+" / "+fmt(d);$("cPlay").textContent=s===1?"❚❚":"▶";
+  const m=yt.isMuted&&yt.isMuted();$("cMute").textContent=m||+$("cVol").value===0?"🔇":"🔊";
+  const cov=s!==1&&s!==3;$("cover").classList.toggle("on",cov);$("coverIco").textContent=s===0?"↻":"▶";
+  if(cov)showCtl()};
+ const showCtl=()=>{const c=$("ctl");if(!c)return;c.classList.remove("hide");$("screen").classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(()=>{if(st()===1){c.classList.add("hide");$("screen").classList.add("idle")}},2200)};
+ $("shield").addEventListener("click",()=>{toggle();showCtl()});
+ $("cover").addEventListener("click",()=>{if(st()===0)yt.seekTo(0,true);yt.playVideo()});
+ $("cPlay").addEventListener("click",toggle);
+ $("cSeek").addEventListener("input",()=>{seeking=true;$("cTime").textContent=fmt(+$("cSeek").value)+" / "+fmt(yt.getDuration())});
+ $("cSeek").addEventListener("change",()=>{yt.seekTo(+$("cSeek").value,true);seeking=false});
+ $("cVol").addEventListener("input",()=>{const v=+$("cVol").value;yt.setVolume(v);v>0?yt.unMute():yt.mute();ui()});
+ $("cMute").addEventListener("click",()=>{if(yt.isMuted()||+$("cVol").value===0){yt.unMute();if(+$("cVol").value===0){$("cVol").value=60;yt.setVolume(60)}}else yt.mute();ui()});
+ $("screen").onmousemove=showCtl;
+ yt=new YT.Player("ytp",{videoId:w.youtube,host:"https://www.youtube-nocookie.com",playerVars:{vq:"hd1080",autoplay:1,controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},
+  events:{onReady:e=>{try{e.target.setPlaybackQuality&&e.target.setPlaybackQuality("hd1080")}catch(x){}try{e.target.unMute();e.target.setVolume(+$("cVol").value);e.target.playVideo()}catch(x){}ui();showCtl()},
+   onStateChange:()=>{ui()},onError:()=>{clearInterval(tick);fallback(w.youtube)}}});
+ tick=setInterval(ui,250);
 }
 /* hangok: Web Audio-val generálva, külső hangfájl nélkül */
 let AC=null;
@@ -209,7 +247,7 @@ function reveal(){
  const c=data.categories[cur];if($("mystery").classList.contains("out"))return;
  $("mystery").classList.add("out");setTimeout(()=>{$("mystery").hidden=true},650);
  const w=c.winners.find(x=>okId(x.youtube));
- if(w){if(ytReady&&window.YT&&YT.Player)makePlayer(w);else{ytWanted=w;loadYT();setTimeout(()=>{if(ytWanted===w&&!(window.YT&&YT.Player))fallback(w.youtube,w.label)},6000)}}
+ if(w){if(ytReady&&window.YT&&YT.Player)makePlayer(w);else{ytWanted=w;loadYT();setTimeout(()=>{if(ytWanted===w&&!(window.YT&&YT.Player))fallback(w.youtube)},6000)}}
  else $("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🏆</div><p>Ehhez a győzteshez nincs beállítva videó.</p></div></div>`;
  setTimeout(()=>{$("winner").innerHTML=winnerHTML(c);$("showPct").hidden=!c.winners.length;$("showPct").textContent=showPct?"Szavazatarány elrejtése":"Szavazatarány mutatása";confetti();const W=$("winner"),r=W.getBoundingClientRect();if(r.bottom>innerHeight)W.scrollIntoView({block:"end",behavior:"smooth"})},900);
  revealed.add(c.id);saveRev();$("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
@@ -239,6 +277,7 @@ document.addEventListener("keydown",e=>{
  if(!data||e.target.closest("input"))return;
  if(!$("stage").hidden){
   if((e.key===" "||e.key==="Enter")&&!$("mystery").hidden&&!$("mystery").classList.contains("out")){e.preventDefault();startReveal()}
+  else if(e.key===" "&&yt&&yt.getPlayerState){e.preventDefault();yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}
   else if(e.key==="ArrowRight")openCat(cur+1);else if(e.key==="ArrowLeft")openCat(cur-1);else if(e.key==="m"||e.key==="M"||e.key==="Escape")toMenu();
  }
  if(e.key==="f"||e.key==="F")fs();
