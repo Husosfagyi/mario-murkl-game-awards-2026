@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Győztesek felfedése · MMCGA 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06050a;--card:#14101e;--line:#2a2238;--ink:#f5f0fd;--mute:#a99fbd;--gold:#f2c14e;--gold2:#ffe08f;--purple:#8b5cf6;--neon:#c084fc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(70% 50% at 50% -10%,rgba(139,92,246,.28),transparent 70%),radial-gradient(50% 40% at 50% 110%,rgba(242,193,78,.14),transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.d{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#1b1527;color:var(--ink);font-weight:700}
+.btn:hover{background:#251d36}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1205;border:0}
+.btn:focus-visible,.tile:focus-visible,.mystery:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:64px;border-bottom:1px solid var(--line)}
+.top h1{margin:0 auto 0 0;font-size:28px}
+.top h1 span{color:var(--gold)}
+.prog{font-size:14px;color:var(--mute)}
+
+/* login */
+.login{max-width:420px;margin:14vh auto 0;padding:32px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.login h2{font-size:46px;margin:0 0 6px}
+.login p{color:var(--mute);margin:0 0 18px}
+.login input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0d0a14;color:var(--ink);font-size:16px;margin-bottom:12px}
+.login .btn{width:100%;min-height:50px}
+.msg{margin-top:12px;color:#fb7185;font-size:14px;min-height:20px}
+
+/* menu */
+.menu-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:30px 0 18px}
+.menu-h h2{margin:0;font-size:clamp(48px,7vw,86px);background:linear-gradient(180deg,#fff6d8 10%,var(--gold) 60%,#b9852a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-h p{margin:0;color:var(--mute);max-width:440px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;padding-bottom:60px}
+.tile{position:relative;text-align:left;min-height:118px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1528,#100c18);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .15s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);border-color:#5b4680;box-shadow:0 16px 40px -18px rgba(139,92,246,.7)}
+.tile .n{font-family:"Bebas Neue";font-size:38px;color:var(--gold);line-height:1}
+.tile .t{font-weight:700;font-size:16px;line-height:1.2}
+.tile .q{position:absolute;right:14px;top:10px;font-family:"Bebas Neue";font-size:44px;color:rgba(192,132,252,.35)}
+.tile.done{border-color:rgba(242,193,78,.45)}
+.tile.done .q{color:var(--gold);font-size:13px;font-family:Inter;font-weight:800;top:16px;letter-spacing:.04em}
+
+/* stage */
+.stage{padding:14px 0 40px}
+.stage-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stage-nav .sp{flex:1}
+.cat{text-align:center;margin:14px 0 4px}
+.cat small{color:var(--neon);font-weight:800;letter-spacing:.12em;font-size:13px}
+.cat h2{margin:6px 0 0;font-size:clamp(42px,6.5vw,84px);text-shadow:0 0 40px rgba(139,92,246,.45)}
+.noms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto 16px;max-width:1100px}
+.noms span{padding:3px 10px!important;font-size:13px!important}
+.noms span{font-size:13.5px;color:#d9cff0;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:5px 12px}
+.screen{position:relative;width:min(100%,1100px,calc((100vh - 470px)*16/9));min-width:min(100%,320px);aspect-ratio:16/9;margin:0 auto;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(242,193,78,.35),0 40px 120px -30px rgba(139,92,246,.7)}
+.mystery{position:absolute;inset:0;border:0;padding:0;background:radial-gradient(60% 70% at 50% 45%,#2b1d4a,#0b0814 70%);color:var(--gold);display:grid;place-items:center;transition:opacity .6s,transform .6s}
+.mystery::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px)}
+.mystery .qm{font-family:"Bebas Neue";font-size:clamp(160px,30vw,380px);line-height:1;background:linear-gradient(180deg,#fff5cf 10%,var(--gold) 55%,#a8741f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(242,193,78,.55));animation:breathe 2.6s ease-in-out infinite}
+.mystery .hint{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#e7dcff;font-weight:700;letter-spacing:.08em;font-size:clamp(13px,1.4vw,17px)}
+@keyframes breathe{50%{transform:scale(1.06);filter:drop-shadow(0 0 70px rgba(242,193,78,.8))}}
+.mystery.out{opacity:0;transform:scale(1.15);pointer-events:none}
+.screen .player,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#0b0814;color:var(--mute)}
+.fallback a{color:var(--gold2);font-weight:700}
+.winner{text-align:center;margin:14px 0 0;min-height:100px}
+.winner .lbl{color:var(--mute);font-weight:800;letter-spacing:.14em;font-size:13px}
+.winner h3{margin:4px 0 0;font-size:clamp(40px,5.6vw,76px);background:linear-gradient(180deg,#fff,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(242,193,78,.4))}
+.winner .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.winner .xb{display:inline-block;font-size:12px;font-weight:700;color:var(--neon);border:1px solid rgba(192,132,252,.45);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.pop{animation:pop .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85)}}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+.keys{text-align:center;color:#6f6585;font-size:12.5px;margin-top:18px}
+body.rec .top,body.rec .stage-nav,body.rec .keys{opacity:0;pointer-events:none}
+body.rec .top:hover,body.rec .stage-nav:hover{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<header class="wrap top">
+ <h1 class="d">MMCGA 2026 · <span>GYŐZTESEK</span></h1>
+ <span class="prog" id="prog" hidden></span>
+ <button class="btn" id="recBtn" hidden title="Felvételi mód: elrejti a vezérlőket">🎬 Felvételi mód</button>
+ <button class="btn" id="fsBtn" hidden>⛶ Teljes képernyő</button>
+ <button class="btn" id="logout" hidden>Kijelentkezés</button>
+</header>
+
+<main class="wrap">
+ <form class="login" id="loginForm">
+  <h2 class="d">GYŐZTES-FELFEDŐ</h2>
+  <p>Csak az admin jelszóval nyitható meg. A győzteseket és a trailereket a szerver csak hitelesítés után adja ki.</p>
+  <input type="text" name="username" value="admin" autocomplete="username" hidden>
+  <input type="password" id="pw" placeholder="Admin jelszó" autocomplete="current-password" required>
+  <button class="btn gold" type="submit" id="loginBtn">BELÉPÉS</button>
+  <div class="msg" id="msg" role="alert"></div>
+ </form>
+
+ <section id="menu" hidden>
+  <div class="menu-h"><h2 class="d">VÁLASSZ KATEGÓRIÁT</h2><p>Kattints egy kategóriára, majd a nagy kérdőjelre: elindul a győztes trailere, és megjelenik a neve.</p></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="stage" id="stage" hidden>
+  <div class="stage-nav">
+   <button class="btn" id="toMenu">☰ Kategóriák</button>
+   <button class="btn" id="prev">← Előző</button>
+   <button class="btn" id="next">Következő →</button>
+   <span class="sp"></span>
+   <button class="btn" id="showPct" hidden>Szavazatarány mutatása</button>
+  </div>
+  <div class="cat"><small id="catNo"></small><h2 class="d" id="catName"></h2></div>
+  <div class="noms" id="noms"></div>
+  <div class="screen" id="screen">
+   <div class="player" id="player"></div>
+   <button class="mystery" id="mystery" aria-label="Győztes felfedése"><span class="qm">?</span><span class="hint">KATTINTS A FELFEDÉSHEZ</span></button>
+  </div>
+  <div class="winner" id="winner"></div>
+  <p class="keys">Billentyűk: Szóköz vagy Enter = felfedés · ← → = előző/következő kategória · M = menü · F = teljes képernyő</p>
+ </section>
+</main>
+<div class="conf" id="conf"></div>
+
+<script>
+{
+const SB_URL="https://gboutxtgpvvxcuvzrdcw.supabase.co";
+const SB_KEY="sb_publishable_A_LfMjZ7cKmgzQHk4G4Atw_2w2zx65y";
+const HU={goty:"Az év játéka",direction:"Legjobb játékrendezés",narrative:"Legjobb történet",art:"Legjobb művészeti rendezés",music:"Legjobb zene és filmzene",audio:"Legjobb hangdizájn",performance:"Legjobb színészi alakítás",impact:"Társadalmi hatású játék",accessibility:"Innováció az akadálymentességben",ongoing:"Legjobb folyamatosan frissülő játék",community:"Legjobb közösségtámogatás",indie:"Legjobb független játék",debut:"Legjobb debütáló indie játék",mobile:"Legjobb mobiljáték",vr:"Legjobb VR / AR játék",action:"Legjobb akciójáték",actionadv:"Legjobb akció-kalandjáték",rpg:"Legjobb szerepjáték",fighting:"Legjobb verekedős játék",family:"Legjobb családi játék",sim:"Legjobb szimulációs / stratégiai játék",sports:"Legjobb sport- / autóversenyjáték",multiplayer:"Legjobb többjátékos játék",adaptation:"Legjobb adaptáció",usercreation:"Legjobb felhasználói alkotás",creator:"Az év tartalomgyártója",esathlete:"Legjobb e-sportoló",esgame:"Legjobb e-sport játék",esteam:"Legjobb e-sport csapat",anticipated:"A legjobban várt játék"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okId=v=>typeof v==="string"&&/^[A-Za-z0-9_-]{6,20}$/.test(v);
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+let data=null,cur=0,revealed=new Set(),yt=null,ytReady=false,ytWanted=null,showPct=false;
+try{JSON.parse(SS.get("mmcga_rev")||"[]").forEach(x=>revealed.add(x))}catch(e){}
+const saveRev=()=>SS.set("mmcga_rev",JSON.stringify([...revealed]));
+
+async function fetchReveal(p){
+ const r=await fetch(SB_URL+"/rest/v1/rpc/admin_reveal",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_password:p}),cache:"no-store"});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r.json();
+}
+function view(v){$("loginForm").hidden=v!=="login";$("menu").hidden=v!=="menu";$("stage").hidden=v!=="stage";["prog","recBtn","fsBtn","logout"].forEach(i=>$(i).hidden=v==="login")}
+function renderMenu(){
+ $("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
+ $("grid").innerHTML=data.categories.map((c,i)=>`<button class="tile${revealed.has(c.id)?" done":""}" data-i="${i}"><span class="n">${c.sort}</span><span class="q">${revealed.has(c.id)?"FELFEDVE ✓":"?"}</span><span class="t">${esc(c.name)}<br><small style="color:var(--mute);font-weight:500">${esc(HU[c.id]||"")}</small></span></button>`).join("");
+}
+function stopVideo(){ytWanted=null;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}$("player").innerHTML="";yt=null}
+function openCat(i){
+ stopVideo();cur=(i+data.categories.length)%data.categories.length;const c=data.categories[cur];
+ view("stage");
+ $("catNo").textContent=`${c.sort}. KATEGÓRIA / ${data.categories.length}`;
+ $("catName").textContent=c.name;
+ $("noms").innerHTML=(c.nominees||[]).map(n=>`<span>${esc(n)}</span>`).join("");
+ $("mystery").classList.remove("out");$("mystery").hidden=false;
+ $("winner").innerHTML="";$("showPct").hidden=true;
+ $("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
+ window.scrollTo(0,0);
+ setTimeout(()=>$("mystery").focus({preventScroll:true}),50);
+}
+function winnerHTML(c){
+ if(!c.winners.length)return `<div class="lbl">NINCS SZAVAZAT</div>`;
+ const tie=c.winners.length>1;
+ return `<div class="lbl pop">${tie?"HOLTVERSENY – A GYŐZTESEK":"A GYŐZTES"}</div>${c.winners.map(w=>`<h3 class="d pop">${esc(w.name)}${w.extra?'<span class="xb">közösségi extra</span>':""}</h3>`).join("")}<div class="meta" id="pct" ${showPct?"":"hidden"}>${c.winners.map(w=>`${w.votes} szavazat · ${(c.total?w.votes/c.total*100:0).toFixed(1).replace(".",",")}% (összesen ${c.total} szavazat a kategóriában)`).join("<br>")}</div>`;
+}
+function loadYT(){if(window.YT&&YT.Player){ytReady=true;return}if(document.getElementById("ytapi"))return;const s=document.createElement("script");s.id="ytapi";s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s)}
+window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytWanted)makePlayer(ytWanted)};
+function fallback(id,label){$("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🎬</div><p>A trailer nem játszható le beágyazva.</p><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(label||"Megnyitás a YouTube-on")} ↗</a></p></div></div>`}
+function makePlayer(w){
+ ytWanted=null;$("player").innerHTML='<div id="ytp"></div>';
+ yt=new YT.Player("ytp",{videoId:w.youtube,playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},
+  events:{onReady:e=>{try{e.target.unMute();e.target.setVolume(100);e.target.playVideo()}catch(x){}},onError:()=>fallback(w.youtube,w.label)}});
+}
+function reveal(){
+ const c=data.categories[cur];if($("mystery").classList.contains("out"))return;
+ $("mystery").classList.add("out");setTimeout(()=>{$("mystery").hidden=true},650);
+ const w=c.winners.find(x=>okId(x.youtube));
+ if(w){if(ytReady&&window.YT&&YT.Player)makePlayer(w);else{ytWanted=w;loadYT();setTimeout(()=>{if(ytWanted===w&&!(window.YT&&YT.Player))fallback(w.youtube,w.label)},6000)}}
+ else $("player").innerHTML=`<div class="fallback"><div><div style="font-size:42px">🏆</div><p>Ehhez a győzteshez nincs beállítva videó.</p></div></div>`;
+ setTimeout(()=>{$("winner").innerHTML=winnerHTML(c);$("showPct").hidden=!c.winners.length;$("showPct").textContent=showPct?"Szavazatarány elrejtése":"Szavazatarány mutatása";confetti();const W=$("winner"),r=W.getBoundingClientRect();if(r.bottom>innerHeight)W.scrollIntoView({block:"end",behavior:"smooth"})},900);
+ revealed.add(c.id);saveRev();$("prog").textContent=`${revealed.size} / ${data.categories.length} kategória felfedve`;
+}
+function confetti(){const el=$("conf"),cols=["#f2c14e","#ffe08f","#8b5cf6","#c084fc","#fff"];let h="";for(let i=0;i<110;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2.2+Math.random()*2.6}s;animation-delay:${Math.random()*.5}s"></i>`;el.innerHTML=h;setTimeout(()=>el.innerHTML="",5800)}
+function toMenu(){stopVideo();renderMenu();view("menu")}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("msg").textContent="";$("loginBtn").disabled=true;$("loginBtn").textContent="ELLENŐRZÉS…";
+ try{const r=await fetchReveal($("pw").value);
+  if(r.ok){data=r;SS.set("mmcga_admin",$("pw").value);$("pw").value="";loadYT();renderMenu();view("menu")}
+  else $("msg").textContent=r.error==="locked"?"Túl sok sikertelen próbálkozás. Próbáld újra 15 perc múlva.":"Hibás jelszó.";
+ }catch(err){$("msg").textContent="Nem sikerült elérni a szervert. Ha az adatbázis szünetel, előbb újra kell indítani."}
+ $("loginBtn").disabled=false;$("loginBtn").textContent="BELÉPÉS";
+});
+$("grid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openCat(+t.dataset.i)});
+$("mystery").addEventListener("click",reveal);
+$("toMenu").addEventListener("click",toMenu);
+$("prev").addEventListener("click",()=>openCat(cur-1));
+$("next").addEventListener("click",()=>openCat(cur+1));
+$("showPct").addEventListener("click",()=>{showPct=!showPct;const p=$("pct");if(p)p.hidden=!showPct;$("showPct").textContent=showPct?"Szavazatarány elrejtése":"Szavazatarány mutatása"});
+$("logout").addEventListener("click",()=>{stopVideo();data=null;SS.set("mmcga_admin",null);view("login")});
+$("recBtn").addEventListener("click",()=>{document.body.classList.toggle("rec");$("recBtn").textContent=document.body.classList.contains("rec")?"🎬 Felvételi mód KI":"🎬 Felvételi mód"});
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+$("fsBtn").addEventListener("click",fs);
+document.addEventListener("keydown",e=>{
+ if(!data||e.target.closest("input"))return;
+ if(!$("stage").hidden){
+  if((e.key===" "||e.key==="Enter")&&!$("mystery").hidden&&!$("mystery").classList.contains("out")){e.preventDefault();reveal()}
+  else if(e.key==="ArrowRight")openCat(cur+1);else if(e.key==="ArrowLeft")openCat(cur-1);else if(e.key==="m"||e.key==="M"||e.key==="Escape")toMenu();
+ }
+ if(e.key==="f"||e.key==="F")fs();
+});
+const saved=SS.get("mmcga_admin");
+if(saved){fetchReveal(saved).then(r=>{if(r.ok){data=r;loadYT();renderMenu();view("menu")}else{SS.set("mmcga_admin",null);view("login")}}).catch(()=>view("login"))}else view("login");
+}
+</script>
+</body>
+</html>
